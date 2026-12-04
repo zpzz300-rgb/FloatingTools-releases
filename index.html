@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FloatingTools - تحميل</title>
+<meta name="description" content="شريط أدوات عائم لويندوز: تصوير وقص الشاشة، رسم على الصور، تسجيل الشاشة، سحب الألوان، قراءة QR.">
+<style>
+  :root { --bg:#101016; --card:#1a1a22; --line:#2c2c38; --text:#f2f2f5; --muted:#a3a3b2; --accent:#0a7aff; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--bg); color:var(--text);
+         font-family:"Segoe UI", Tahoma, system-ui, sans-serif; line-height:1.7;
+         display:flex; align-items:center; justify-content:center; padding:24px; }
+  main { width:100%; max-width:560px; background:var(--card); border:1px solid var(--line);
+         border-radius:20px; padding:32px; text-align:center; }
+  h1 { margin:0 0 4px; font-size:30px; letter-spacing:.3px; }
+  .tag { color:var(--muted); margin:0 0 24px; }
+  .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none;
+         font-size:18px; font-weight:600; padding:14px 34px; border-radius:12px; }
+  .btn:hover { filter:brightness(1.1); }
+  .ver { color:var(--muted); font-size:14px; margin-top:10px; min-height:1.7em; }
+  .qr { margin:28px auto 8px; width:180px; height:180px; background:#fff; border-radius:12px; padding:8px; }
+  .qr img { width:100%; height:100%; display:block; }
+  .hint { color:var(--muted); font-size:14px; margin:0 0 24px; }
+  ul { text-align:right; padding-right:20px; margin:0 0 24px; }
+  li { margin:2px 0; }
+  .note { text-align:right; background:#22222c; border:1px solid var(--line); border-radius:12px;
+          padding:14px 16px; font-size:14px; color:#d0d0da; }
+  .note b { color:var(--text); }
+  footer { margin-top:20px; font-size:13px; color:var(--muted); }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>⚡ FloatingTools</h1>
+  <p class="tag">شريط أدوات عائم لويندوز، ملف واحد من غير تسطيب.</p>
+
+  <a class="btn" href="https://github.com/zpzz300-rgb/FloatingTools-releases/releases/latest/download/FloatingTools.exe">⬇️ تحميل البرنامج</a>
+  <div class="ver" id="ver"></div>
+
+  <div class="qr"><img src="qr.png" alt="QR لصفحة التحميل"></div>
+  <p class="hint">امسح الكود بالموبايل عشان تبعت الصفحة لأي حد.</p>
+
+  <ul>
+    <li>📸 تصوير وقص الشاشة، ونسخ ولصق فوري</li>
+    <li>🎨 رسم وكتابة على الصور</li>
+    <li>🎥 تسجيل الشاشة والصوت</li>
+    <li>🎯 سحب كود أي لون من الشاشة</li>
+    <li>📱 قراءة QR والباركود</li>
+    <li>🔴 تحديث تلقائي: لما تنزل نسخة جديدة يظهر زر تحديث بنقطة حمراء</li>
+  </ul>
+
+  <div class="note">
+    <b>أول مرة تشغّله:</b> ويندوز ممكن يظهر رسالة زرقاء "Windows protected your PC"، لأن البرنامج جديد ومش موقّع.
+    اضغط <b>More info</b> ثم <b>Run anyway</b>. ده بيحصل مرة واحدة بس.
+  </div>
+
+  <footer><a href="https://github.com/zpzz300-rgb/FloatingTools-releases/releases">كل النسخ وملاحظات التحديث</a></footer>
+</main>
+<script>
+  fetch("https://api.github.com/repos/zpzz300-rgb/FloatingTools-releases/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.tag_name) document.getElementById("ver").textContent = "آخر نسخة: " + d.tag_name.replace(/^v/, ""); })
+    .catch(function () {});
+</script>
+</body>
+</html>
